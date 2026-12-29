@@ -1,0 +1,134 @@
+/* RIP VOLTS: THE LOOK. Loaded after ui/style.css. One layout, two scenes: <html data-scene="sunset"> or "night".
+   Everything here starts with lk-. Screens use these classes as they are and put only their own extras in their own file.
+   Pieces are drawn by ui/look.js. How the screens use them: DESIGN5.md. Live examples: /home/claude/check/look5/kit.html
+   RED has two jobs: the one main action, and what is on now. --hot is red for words and icons on dark, --red is red to put white words on. */
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800.woff2) format("woff2")}
+
+/* ---------- tokens. The names style.css already uses are set again here, so every old screen turns warm by itself ---------- */
+:root,:root[data-theme]{--red:#e0162a;--onred:#fff;--cond:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--gut:18px;--tabH:64px;--tab:calc(var(--tabH) + var(--sb,0px));--headH:52px;--railW:64px;--pop:cubic-bezier(.2,1.4,.4,1)}
+:root,:root[data-theme],:root[data-scene=sunset]{--bg:#140b08;--panel:#1d110c;--raise:#2a1910;--press:#3a2417;--line:#ffe9d324;--edge:#947b6a;
+--ink:#fff6e8;--dim:#d0bba8;--hot:#ff5f49;--onhot:#1a0503;--bad:#ffa08f;--warn:#f2c063;
+--scrim:20 11 8;--bgPhone:url(bg/sunset-phone.webp);--bgWide:url(bg/sunset-wide.webp);--bgCalm:url(bg/sunset-calm.webp);--word:var(--ink)}
+:root[data-scene=night]{--bg:#08080a;--panel:#131215;--raise:#1e1c20;--press:#2b282e;--line:#ffffff21;--edge:#7f787f;
+--ink:#f7f4f2;--dim:#bab3b6;--hot:#ff514b;--onhot:#170203;--bad:#ff9c93;--warn:#eec06b;
+--scrim:8 8 10;--bgPhone:url(bg/night-phone.webp);--bgWide:url(bg/night-wide.webp);--bgCalm:url(bg/night-calm.webp);--word:#f01a2a}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--onred)}@media(hover:hover){.btn.go:hover{background:#f4283b;border-color:#f4283b}}
+.btn[aria-pressed=true],.chip[aria-pressed=true]{background:rgb(255 95 73/.14)}::selection{background:#e0162a88}
+
+/* ---------- type ---------- */
+.lk-t{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;line-height:.86;margin:0;overflow-wrap:anywhere}
+.lk-name{font-size:clamp(3.25rem,22.5vw,7.5rem);color:var(--word)}      /* the bike's name on home. Long names: add .long */
+.lk-name.long{font-size:clamp(2.5rem,14vw,5rem)}
+.lk-h1{font-size:2.25rem}.lk-h2{font-size:1.625rem;line-height:1}
+.lk-sub{font:600 1.125rem/1.2 var(--cond);margin:0;text-wrap:balance}
+.lk-small{font:600 .9375rem/1.2 var(--cond);color:var(--dim);margin:0}
+.lk-num{font:800 italic 2.5rem/1 var(--cond);font-variant-numeric:tabular-nums}
+.lk-shade{text-shadow:0 1px 3px rgb(var(--scrim)/.8),0 2px 18px rgb(var(--scrim)/.75)}
+.lk-ic{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* ---------- the scene: a full-bleed picture with the bike on it ---------- */
+.lk-scene{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.lk-scene>.lk-bg,.lk-scene>.lk-cut{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.lk-bg{background:var(--bgPhone) 50% 50%/cover no-repeat}.lk-scene.calm>.lk-bg{background-image:var(--bgCalm)}
+@media(min-aspect-ratio:1/1){.lk-bg{background-image:var(--bgWide)}}
+.lk-scene::before,.lk-scene::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.lk-scene::before{top:0;height:150px;background:linear-gradient(rgb(var(--scrim)/.72),rgb(var(--scrim)/0))}
+.lk-scene::after{bottom:0;height:300px;background:linear-gradient(rgb(var(--scrim)/0),rgb(var(--scrim)/.78) 62%,rgb(var(--scrim)/.94))}
+.lk-scene>*{z-index:0}.lk-scene.bare::before,.lk-scene.bare::after{display:none}
+.lk-fade{animation:lk-fade .24s ease both}@keyframes lk-fade{from{opacity:0}}
+
+/* ---------- top line over a picture ---------- */
+.lk-head{position:absolute;z-index:4;top:var(--st,0px);left:0;right:0;height:var(--headH);padding:0 6px 0 var(--gut);display:flex;align-items:center;gap:2px;pointer-events:none}.lk-head>*{pointer-events:auto}
+.lk-head .lk-t{font-size:1.75rem;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.12em .1em .12em 0}.lk-head>.lk-x:first-child{margin-left:-12px}
+.lk-logo{display:inline-flex;align-items:center;gap:8px;margin-right:auto;border:0;padding:0;min-height:44px;background:none;color:var(--ink)}.lk-logo img{width:30px;height:30px}.lk-logo .lk-t{font-size:1.5rem;margin:0}
+/* a bare icon button over a picture, 44 px to hit */
+.lk-x{width:44px;height:44px;flex:none;border:0;padding:0;background:none;color:var(--ink);display:inline-grid;place-items:center;border-radius:8px;filter:drop-shadow(0 1px 4px rgb(var(--scrim)/.85))}
+.lk-x:active{transform:scale(.88)}.lk-x:disabled{opacity:.35}.lk-x.done{color:var(--hot)}
+
+/* ---------- the icon rail on the right of home, 4 or 5 words at most ---------- */
+.lk-rail{position:absolute;z-index:4;right:calc(4px + var(--sr,0px));top:calc(var(--headH) + var(--st,0px) + 34px);width:var(--railW);display:grid;gap:4px;justify-items:center}
+/* a soft dark edge behind the words, so they read on a yellow sky */
+.lk-rail::before{content:"";position:absolute;z-index:-1;inset:-46px -4px -46px -34px;background:linear-gradient(90deg,rgb(var(--scrim)/0),rgb(var(--scrim)/.58));-webkit-mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);pointer-events:none}
+.lk-rail button{width:var(--railW);min-height:58px;border:0;padding:4px 0;background:none;color:var(--ink);display:grid;justify-items:center;align-content:center;gap:4px;font:600 .9375rem/1 var(--cond);text-shadow:0 1px 4px rgb(var(--scrim)/.9)}
+.lk-rail .lk-ic{width:32px;height:32px;filter:drop-shadow(0 1px 4px rgb(var(--scrim)/.8));transition:transform .18s var(--pop)}.lk-rail button:active .lk-ic{transform:scale(.8)}.lk-rail [aria-pressed=true]{color:var(--hot)}
+
+/* ---------- the tab bar: Bike, Feed, +, Map, Me. A column on the left on computers ---------- */
+.lk-tabs{position:fixed;z-index:8;left:0;right:0;bottom:0;height:var(--tab);padding:0 var(--sr,0px) var(--sb,0px) var(--sl,0px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;background:linear-gradient(rgb(var(--scrim)/0),rgb(var(--scrim)/.9) 34%,rgb(var(--scrim)))}
+.lk-tabs.solid{background:var(--bg);box-shadow:0 -1px var(--line)}
+.lk-tabs button{border:0;background:none;color:var(--ink);padding:0;display:grid;justify-items:center;align-content:center;gap:3px;font:600 .875rem/1 var(--cond)}
+.lk-tabs button>.lk-ic{transition:transform .18s var(--pop)}.lk-tabs button:active>.lk-ic{transform:scale(.84)}.lk-tabs [aria-current=page]{color:var(--hot)}
+.lk-tabs .plus i{width:58px;height:42px;border-radius:7px;background:var(--red);color:var(--onred);display:grid;place-items:center;transform:skewX(-10deg);transition:transform .16s var(--pop)}.lk-tabs .plus i>.lk-ic{transform:skewX(10deg);stroke-width:2.6}.lk-tabs .plus:active i{transform:skewX(-10deg) scale(.92)}
+.lk-tabs button:focus-visible{outline-offset:-3px}.lk-tabs>.lk-logo{display:none}
+
+/* ---------- strips: one row you push sideways. The last thing is always cut in half, so you see there is more ---------- */
+.lk-strip{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px var(--gut);margin:0;list-style:none;scroll-padding:0 var(--gut);-webkit-overflow-scrolling:touch}.lk-strip::-webkit-scrollbar{display:none}.lk-strip>*{flex:none}
+/* words: the pieces of a part (Rim, Spokes, Hub, Bolts, Tire, Disc) */
+.lk-words{gap:4px 14px;padding-block:0}.lk-words button{border:0;background:none;padding:0 2px;min-width:44px;min-height:44px;color:var(--ink);opacity:.74;font:800 italic 1.4375rem/1 var(--cond);text-transform:uppercase;box-shadow:inset 0 0 var(--red)}
+.lk-words [aria-pressed=true]{opacity:1;color:var(--hot);box-shadow:inset 0 -4px var(--hot)}.lk-words .lk-chg::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 12px 3px;border-radius:50%;background:var(--hot)}
+/* areas: small round pictures of the bike's parts */
+.lk-areas{gap:12px}.lk-areas button{border:0;background:none;padding:0;width:60px;color:var(--ink);display:grid;justify-items:center;gap:4px;font:600 .9375rem/1 var(--cond)}
+.lk-areas i{width:54px;height:54px;border-radius:50%;background:var(--raise);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.lk-areas img{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
+.lk-areas [aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--hot)}.lk-areas [aria-pressed=true]{color:var(--hot)}
+/* colors: lit balls, 54 px */
+.lk-colors{gap:12px;align-items:start}.lk-colors button{border:0;background:none;padding:0;width:58px;color:var(--ink);display:grid;justify-items:center;gap:6px;font:600 .9375rem/1.05 var(--cond);text-align:center}
+.lk-ball{--c:#888;display:block;width:54px;height:54px;border-radius:50%;background:radial-gradient(38% 30% at 34% 26%,#ffffffd0,#ffffff30 50%,#fff0 75%),radial-gradient(95% 95% at 38% 32%,var(--c),color-mix(in srgb,var(--c),#000 62%));box-shadow:inset 0 0 0 1px #ffffff2e;transition:transform .16s var(--pop)}
+.lk-ball.satin{background:radial-gradient(60% 50% at 36% 28%,#ffffff60,#fff0 80%),radial-gradient(95% 95% at 38% 32%,var(--c),color-mix(in srgb,var(--c),#000 55%))}
+.lk-ball.matte{background:radial-gradient(95% 95% at 38% 30%,color-mix(in srgb,var(--c),#fff 14%),color-mix(in srgb,var(--c),#000 48%))}
+.lk-ball.metallic{background:radial-gradient(44% 34% at 34% 26%,#fffc,#fff3 46%,#fff0 78%),radial-gradient(90% 90% at 36% 30%,color-mix(in srgb,var(--c),#fff 26%),var(--c) 42%,color-mix(in srgb,var(--c),#000 68%))}
+.lk-ball.candy{background:radial-gradient(26% 20% at 34% 24%,#fff,#fff4 55%,#fff0 80%),radial-gradient(90% 90% at 42% 40%,color-mix(in srgb,var(--c),#fff 18%),var(--c) 40%,color-mix(in srgb,var(--c),#000 74%))}
+.lk-ball.chrome{background:linear-gradient(#0000,#0000),conic-gradient(from 210deg,#fbfcfd,#8d949c 12%,#2b2f34 20%,#c9ced4 33%,#fff 45%,#767d85 58%,#33373c 66%,#e4e8ec 80%,#fbfcfd);background-blend-mode:multiply}
+.lk-ball.chrome.tint{background:conic-gradient(from 210deg,#fbfcfd,#8d949c 12%,#2b2f34 20%,#c9ced4 33%,#fff 45%,#767d85 58%,#33373c 66%,#e4e8ec 80%,#fbfcfd),var(--c);background-blend-mode:multiply}
+.lk-ball.match{background:linear-gradient(115deg,var(--c) 50%,var(--d,#222) 50%)}
+.lk-colors button:active .lk-ball{transform:scale(.88)}.lk-colors [aria-pressed=true] .lk-ball{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--hot)}
+/* parts: a picture you can tap. Same width everywhere */
+.lk-parts{gap:10px}.lk-part{--w:128px;width:var(--w);border:0;background:none;padding:0;text-align:left;color:var(--ink);display:block;position:relative}
+.lk-part>i{display:grid;place-items:center;height:calc(var(--w)*.94);border-radius:6px;background:var(--raise);overflow:hidden;position:relative}
+.lk-part img{width:100%;height:100%;object-fit:contain;display:block}.lk-part>i>.lk-ic{width:34px;height:34px;color:var(--dim)}
+.lk-part strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 1.0625rem/1.12 var(--cond);margin-top:6px}.lk-part small{display:block;font:500 1rem/1.2 var(--cond);color:var(--dim);margin-top:2px}
+.lk-part[aria-pressed=true]>i{box-shadow:inset 0 0 0 3px var(--hot)}.lk-part[aria-pressed=true] small{color:var(--hot);font-weight:600}
+.lk-part.wait>i{background:linear-gradient(100deg,var(--raise) 40%,var(--press) 50%,var(--raise) 60%) 0/300% 100%;animation:lk-wait 1.2s linear infinite}@keyframes lk-wait{from{background-position:100% 0}to{background-position:0 0}}
+.lk-part.gone img{opacity:.45}.lk-part.stop small{color:var(--bad)}.lk-part:active>i{transform:scale(.97)}
+.lk-tag{position:absolute;left:6px;top:6px;padding:3px 6px 4px;border-radius:4px;background:rgb(var(--scrim)/.86);font:600 .875rem/1 var(--cond);font-style:normal}.lk-tag.stop{background:var(--red);color:#fff}
+
+/* ---------- buttons ---------- */
+.lk-go,.lk-alt{min-height:50px;padding:6px 20px;border:0;border-radius:7px;display:inline-flex;gap:10px;align-items:center;justify-content:center;font:800 italic 1.3125rem/1 var(--cond);text-transform:uppercase;text-decoration:none;transition:transform .14s var(--pop)}
+.lk-go{background:var(--red);color:var(--onred);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.lk-alt{background:rgb(var(--scrim)/.62);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.lk-go:active,.lk-alt:active{transform:scale(.96)}.lk-go.wide,.lk-alt.wide{width:100%}.lk-go:disabled,.lk-alt:disabled{opacity:.45}
+.lk-go:focus-visible{clip-path:none}
+
+/* ---------- the builder: bike on top, everything to change it under it, nothing behind a menu ---------- */
+.lk-dock{position:absolute;z-index:3;left:0;right:0;bottom:var(--tab);padding-bottom:4px;display:grid;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr);gap:4px;background:linear-gradient(rgb(var(--scrim)/0),rgb(var(--scrim)/.88) 46px,rgb(var(--scrim)) 120px)}
+.lk-dock>.lk-line{padding:0 var(--gut);display:flex;align-items:center;gap:8px;min-height:44px}.lk-line .lk-small{margin-right:auto}.lk-line .lk-chip+.lk-chip{margin-left:0}
+.lk-chip{min-height:44px;padding:0 12px;border:0;border-radius:6px;background:var(--raise);color:var(--ink);font:600 1.0625rem/1 var(--cond);display:inline-flex;gap:7px;align-items:center}.lk-chip .lk-ic{width:20px;height:20px}.lk-chip[aria-pressed=true]{background:var(--red);color:var(--onred)}
+/* a tire print as a divider or loading bar */
+.lk-track{height:18px;background:var(--red);-webkit-mask:var(--trk) 0 50%/44px 18px repeat-x;mask:var(--trk) 0 50%/44px 18px repeat-x;--trk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18'%3E%3Cpath d='M1 0h9l-2 5H0zM23 0h9l-2 5h-8zM12 3h9l-1 5h-9zM34 3h9l-1 5h-9zM5 10h9l1 5H6zM27 10h9l1 5h-9zM16 13h9l2 5h-9zM38 13h6v5h-4z'/%3E%3C/svg%3E")}
+.lk-track.dim{background:var(--press)}
+
+/* ---------- a sheet from the bottom ---------- */
+.lk-sheet{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:86%;margin:0;border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain;box-shadow:0 -1px var(--line)}.lk-sheet[open]{animation:lk-up .22s cubic-bezier(.2,.8,.2,1)}@keyframes lk-up{from{transform:translateY(60px);opacity:0}}
+.lk-sheet::backdrop{background:rgb(var(--scrim)/.62)}.lk-sheet>div{padding:18px var(--gut) calc(20px + var(--sb,0px));cursor:auto}.lk-sheet .lk-top{display:flex;align-items:center;justify-content:space-between;margin:-6px -12px 10px 0}
+.lk-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lk-six button{min-height:98px;border:0;border-radius:8px;background:var(--raise);color:var(--ink);display:grid;justify-items:center;align-content:center;gap:8px;padding:8px 4px;font:600 1.0625rem/1.05 var(--cond);text-align:center}.lk-six .lk-ic{width:34px;height:34px}.lk-six button.red{background:var(--red);color:var(--onred)}.lk-six button:disabled{opacity:.42}.lk-six button:active{transform:scale(.96)}
+
+/* sparks: a grinder's, not a cartoon's */
+.lk-sparks{position:fixed;z-index:20;width:0;height:0;pointer-events:none}.lk-sparks i{position:absolute;width:var(--l,14px);height:1.6px;border-radius:1px;background:linear-gradient(90deg,#ff7a1e00,#ffb347 45%,#fff6d8)}
+
+/* ---------- computers and phones on their side ---------- */
+@media(min-width:900px),(orientation:landscape) and (min-width:560px){
+:root,:root[data-theme]{--tab:0px;--side:92px;--gut:22px}
+.lk-tabs{top:0;right:auto;width:var(--side);height:auto;padding:12px 0 18px;grid-template-columns:1fr;grid-template-rows:auto repeat(5,72px) 1fr;background:rgb(var(--scrim)/.86);box-shadow:1px 0 var(--line)}.lk-tabs>.lk-logo{display:grid;justify-items:center;margin:0 0 18px}.lk-tabs>.lk-logo img{width:46px;height:46px}.lk-tabs button{font-size:1rem}
+.lk-withtabs{padding-left:var(--side)}
+.lk-scene,.lk-head{left:var(--side)}.lk-head{padding-right:16px}.lk-head>.lk-logo img{display:none}.lk-dock{left:auto;right:16px;top:calc(var(--headH) + 8px);bottom:16px;grid-auto-rows:max-content;width:clamp(330px,31vw,430px);align-content:start;gap:8px;padding:12px 0 16px;overflow-y:auto;background:rgb(var(--scrim)/.9);border-radius:12px}
+.lk-dock .lk-strip{flex-wrap:wrap;overflow:visible}/* small enough that the part pictures are in sight without scrolling */
+.lk-dock .lk-areas{gap:6px;justify-content:space-between}.lk-dock .lk-areas button{width:48px;font-size:.875rem}.lk-dock .lk-areas i{width:46px;height:46px}.lk-dock .lk-words{gap:0 14px}.lk-dock .lk-words button{font-size:1.1875rem;min-height:36px;min-width:0}.lk-dock .lk-colors{gap:8px 6px}.lk-dock .lk-colors button{width:calc((100% - 36px)/7);gap:4px;font-size:.8125rem;line-height:1}.lk-dock .lk-ball{width:38px;height:38px}.lk-dock .lk-part{--w:calc((100% - 20px)/3)}.lk-dock .lk-part>i{height:auto;aspect-ratio:1/.94}
+.lk-sheet{inset:0;margin:auto;width:min(520px,calc(100vw - 40px));height:fit-content;border-radius:14px}.lk-rail{top:auto;bottom:40px;right:28px;gap:10px}.lk-rail::before{right:-28px}.lk-rail .lk-ic{width:36px;height:36px}.lk-rail button{font-size:1.0625rem;min-height:66px}
+.lk-name{font-size:clamp(4rem,10vw,9.5rem)}}
+@media(max-height:480px) and (orientation:landscape){.lk-scene::before{height:80px}.lk-scene::after{height:140px}.lk-dock{gap:2px;padding:6px 0 8px}.lk-dock .lk-strip{flex-wrap:nowrap;overflow-x:auto}.lk-dock .lk-areas{justify-content:flex-start}.lk-dock .lk-colors button{width:46px}.lk-dock .lk-part{--w:92px}:root,:root[data-theme]{--side:64px}.lk-tabs{grid-template-rows:0 repeat(5,minmax(0,1fr)) 0;padding:4px 0}.lk-tabs>.lk-logo{visibility:hidden}.lk-tabs button{font-size:.8125rem}.lk-tabs .plus i{width:46px;height:32px}.lk-rail{grid-auto-flow:column;width:auto;bottom:10px;right:12px}.lk-rail::before{display:none}.lk-name{font-size:3rem}}
+/* short phones: the bike gets the room, the color names go (they stay for screen readers) */
+@media(max-height:640px) and (orientation:portrait){.lk-dock{gap:0}.lk-dock .lk-colors button{width:48px}.lk-dock .lk-ball{width:44px;height:44px}.lk-dock .lk-colors button>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lk-dock .lk-colors button{position:relative}}
+@media(max-width:350px){.lk-rail{--railW:56px}.lk-part{--w:112px}.lk-words button{font-size:1.25rem}}
+@media(hover:hover){.lk-part:hover>i{background:var(--press)}.lk-chip:hover,.lk-six button:hover:not(.red){background:var(--press)}.lk-words button:hover{opacity:1}.lk-go:hover{background:#f4283b}.lk-tabs button:hover,.lk-rail button:hover{color:var(--hot)}}
+@media(prefers-reduced-motion:reduce){.lk-part.wait>i{animation:none}.lk-sparks{display:none}}
+@media(forced-colors:active){.lk-ball,.lk-part img{forced-color-adjust:none}.lk-rail::before,.lk-scene::before,.lk-scene::after{display:none}}

@@ -1,0 +1,15 @@
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(ui/fonts/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(ui/fonts/barlow-condensed-600.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#140b08;--panel:#1d110c;--ink:#fff6e8;--dim:#d0bba8;--line:#ffe9d324;--hot:#ff5f49;--red:#e0162a;--warn:#f2c063;--cond:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1rem/1.6 "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{border-bottom:1px solid var(--line);padding:calc(6px + env(safe-area-inset-top,0px)) 20px 6px}
+header a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+header span,h1{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}header span{font-size:1.5rem}
+main{max-width:42rem;margin:0 auto;padding:12px 20px calc(56px + env(safe-area-inset-bottom,0px))}
+h1{font-size:3rem;margin:.6em 0 .4em}h2{font:600 1.5rem/1.15 var(--cond);margin:1.7em 0 .25em;scroll-margin-top:16px}
+p,ul,ol{margin:.7em 0}ul,ol{padding-left:1.25em}li{margin:.4em 0}strong{font-weight:600}a{color:var(--hot);overflow-wrap:anywhere}
+.draft,.box{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 16px}.draft{color:var(--warn);border-color:currentColor}.dim{color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid var(--line);margin-top:40px;padding-top:8px}nav a{font:600 1.125rem/1 var(--cond);display:inline-flex;align-items:center;min-height:44px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:7px;background:var(--red);color:#fff;font:800 italic 1.25rem/1 var(--cond);text-transform:uppercase;text-decoration:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}

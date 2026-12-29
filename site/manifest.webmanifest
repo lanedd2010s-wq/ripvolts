@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Rip Volts",
+  "short_name": "Rip Volts",
+  "description": "Your e-moto in 3D. Paint every piece, swap in parts that fit, and find places on the map.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140b08",
+  "theme_color": "#140b08",
+  "lang": "en-US",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

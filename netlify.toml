@@ -1,2 +1,12 @@
+# Rip Volts on Netlify. The finished site is in site/. Nothing is built there: it is packed first with "npm run live" in the app project.
+# Security rules, caching and file types are in site/_headers, written by the packing script because they hold fingerprints of the page.
+# Don't repeat them here, or both would be sent.
 [build]
   publish = "site"
+
+# Files must arrive exactly as packed. The offline helper checks their fingerprints.
+[build.processing]
+  skip_processing = true
+
+[build.processing.html]
+  pretty_urls = false
